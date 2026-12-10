@@ -112,16 +112,7 @@ bare_uniform_type_identifiers__read_string(js_env_t *env, js_value_t *value, con
     return false;
   }
 
-  size_t len;
-  err = js_get_value_string_utf16le(env, value, NULL, 0, &len);
-  assert(err == 0);
-
-  unichar *data = malloc((len > 0 ? len : 1) * sizeof(unichar));
-
-  err = js_get_value_string_utf16le(env, value, (utf16_t *) data, len, NULL);
-  assert(err == 0);
-
-  *result = [[[NSString alloc] initWithCharactersNoCopy:data length:len freeWhenDone:YES] autorelease];
+  *result = bare_foundation_to_string(env, value);
 
   return true;
 }
